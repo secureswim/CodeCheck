@@ -36,7 +36,10 @@ MBPP_PER_MODEL = 100
 TEST_VAULT_PER_LANG = 2
 TEST_MBPP_PER_MODEL = 2
 
-DRIVE_ROOT = Path("/content/drive/MyDrive/llm_detection_pipeline")
+# Defaults to a local folder so this runs outside Colab. Set the DRIVE_ROOT
+# environment variable (e.g. to a mounted Google Drive path) to checkpoint
+# to Drive instead when running in Colab.
+DRIVE_ROOT = Path(os.environ.get("DRIVE_ROOT", "./llm_detection_pipeline"))
 CHECKPOINT_DIR = DRIVE_ROOT / "checkpoints"
 FINAL_OUTPUT = DRIVE_ROOT / "unseen_domains_dataset_v2.csv"
 LOCAL_OUTPUT = Path("unseen_domains_dataset_v2.csv")

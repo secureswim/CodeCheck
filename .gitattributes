@@ -1,0 +1,21 @@
+# Normalize line endings to LF for all text files, regardless of platform
+# or editor settings. Prevents the whole-file CRLF/LF diffs this repo has
+# accumulated in the past.
+* text=auto eol=lf
+
+# Binary / non-text data: leave untouched, no line-ending or diff mangling
+*.pdf binary
+*.csv binary
+*.jsonl binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pt binary
+*.bin binary
+*.joblib binary
+*.cbm binary
+*.pkl binary
+
+# Windows batch files should keep CRLF if any remain / are reintroduced
+*.bat text eol=crlf

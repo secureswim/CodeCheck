@@ -1,10 +1,16 @@
+import os
 import pandas as pd
 from datasets import load_dataset
+
+# Input/output paths default to the current directory so this runs locally.
+# Override with env vars (e.g. /content/... paths) when running in Colab.
+INPUT_CSV = os.environ.get("EXTENSION_INPUT_CSV", "./unseen_domains_dataset_v2.csv")
+OUTPUT_CSV = os.environ.get("EXTENSION_OUTPUT_CSV", "./final_with_full_mbpp.csv")
 
 # ================================
 # STEP 1: Load your existing dataset
 # ================================
-df = pd.read_csv("/content/unseen_domains_dataset_v2.csv")  # change path if needed
+df = pd.read_csv(INPUT_CSV)  # change path via EXTENSION_INPUT_CSV if needed
 
 print("Original dataset size:", len(df))
 
@@ -73,14 +79,4 @@ print("New rows to add:", len(new_df))
 final_df = pd.concat([df, new_df], ignore_index=True)
 
 # Optional but recommended
-final_df = final_df.drop_duplicates(subset=['code']).reset_index(drop=True)
-
-print("Final dataset size:", len(final_df))
-
-
-# ================================
-# STEP 7: Save
-# ================================
-final_df.to_csv("/content/final_with_full_mbpp.csv", index=False)
-
-print("Saved to /content/final_with_full_mbpp.csv")
+final

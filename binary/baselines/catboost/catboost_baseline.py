@@ -7,9 +7,8 @@ Original file is located at
     https://colab.research.google.com/drive/17wqkS5oGJyFWjH-_ta7u1V5NafmpdxKy
 """
 
-!pip install catboost -q
-!pip install javalang
-!pip install tree-sitter==0.21.3 tree-sitter-languages==1.10.2
+# Dependencies: catboost, javalang, tree-sitter==0.21.3, tree-sitter-languages==1.10.2
+# See requirements.txt / run.sh in this folder.
 
 import ast
 import warnings

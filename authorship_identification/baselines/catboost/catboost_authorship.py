@@ -13,9 +13,8 @@ Labels  (MODEL_LABEL_MAP):
   5 → gpt        (gpt-* / openai)
 """
 
-!pip install catboost -q
-!pip install javalang
-!pip install tree-sitter==0.21.3 tree-sitter-languages==1.10.2
+# Dependencies: catboost, javalang, tree-sitter==0.21.3, tree-sitter-languages==1.10.2
+# See requirements.txt / run.sh in this folder.
 
 import ast
 import warnings

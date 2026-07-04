@@ -1,0 +1,23 @@
+# Out-of-domain inference scripts - Requirements
+# Install with: pip install -r requirements.txt
+# Shared by baselines/catboost.py, baselines/svm.py, and dnns.py.
+#
+# NOTE: baselines/catboost.py and baselines/svm.py import `catboost_unified`
+# and `svm_unified` respectively - the training modules that produced the
+# model artifacts these scripts load. Those modules are not present in this
+# repository (see the top-level README). This requirements.txt covers the
+# dependencies visible in the inference scripts themselves; the missing
+# training modules will need catboost / joblib / javalang / tree-sitter
+# feature-extraction dependencies as well (see the baselines/ folders under
+# authorship_identification/ and binary/ for the equivalent training deps).
+
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+catboost>=1.2
+joblib>=1.3.0
+
+# dnns.py
+torch>=2.0.0
+transformers>=4.40.0
+tqdm>=4.66.0

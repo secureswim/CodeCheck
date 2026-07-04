@@ -1,0 +1,13 @@
+# SVM (Nystroem RBF) Binary (Human vs AI) Baseline - Requirements
+# Install with: pip install -r requirements.txt
+
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+joblib>=1.3.0
+
+# Code parsing (per-language AST/tree features)
+javalang>=0.13.0
+tree-sitter==0.21.3
+tree-sitter-languages==1.10.2

@@ -10,8 +10,11 @@ Original file is located at
 CHUNK_INDEX = 0
 TOTAL_CHUNKS = 5
 
-!pip install datasets transformers torch scikit-learn tqdm pandas
-!git clone https://github.com/baoguangsheng/fast-detect-gpt.git
+# Dependencies: datasets, transformers, torch, scikit-learn, tqdm, pandas
+# (see requirements.txt). This script also expects the fast-detect-gpt repo
+# to be cloned into the working directory beforehand:
+#   git clone https://github.com/baoguangsheng/fast-detect-gpt.git
+# run.sh in this folder does this clone automatically.
 
 from datasets import load_dataset
 import pandas as pd
@@ -76,11 +79,17 @@ def get_fast_detect_score(text):
         except Exception as e:
             return None
 
-from google.colab import drive
 import gc
 
-drive.mount('/content/drive')
-output_filename = f'/content/drive/MyDrive/codet_m4_chunk_{CHUNK_INDEX}_results.csv'
+try:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    RESULTS_DIR = '/content/drive/MyDrive'
+except Exception:
+    RESULTS_DIR = os.environ.get("FASTDETECT_RESULTS_DIR", "./fastdetect_results")
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+
+output_filename = os.path.join(RESULTS_DIR, f'codet_m4_chunk_{CHUNK_INDEX}_results.csv')
 
 if 'fast_detect_score' not in eval_df.columns:
     eval_df['fast_detect_score'] = np.nan
@@ -114,9 +123,14 @@ import pandas as pd
 import numpy as np
 import os
 from sklearn.metrics import roc_auc_score, accuracy_score, precision_score, recall_score, f1_score
-from google.colab import drive
 
-folder_path = '/content/drive/MyDrive/FastDetect/chunk_results'
+try:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    folder_path = '/content/drive/MyDrive/FastDetect/chunk_results'
+except Exception:
+    folder_path = os.environ.get("FASTDETECT_CHUNK_RESULTS_DIR", "./fastdetect_results/chunk_results")
+
 file_names = ['0.csv', '1.csv', '2.csv', '3.csv', '4.csv']
 
 print("Loading and merging CSV chunks...")

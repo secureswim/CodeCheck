@@ -1,0 +1,15 @@
+# Fast-DetectGPT Binary Baseline - Requirements
+# Install with: pip install -r requirements.txt
+#
+# NOTE: this script also requires the fast-detect-gpt repository (its
+# `model.py` and `fast_detect_gpt.py` modules) to be cloned alongside it.
+# run.sh in this folder clones it automatically:
+#   git clone https://github.com/baoguangsheng/fast-detect-gpt.git
+
+datasets>=2.14.0
+transformers>=4.30.0
+torch>=2.0.0
+scikit-learn>=1.3.0
+tqdm>=4.66.0
+pandas>=2.0.0
+numpy>=1.24.0

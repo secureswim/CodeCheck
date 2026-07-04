@@ -7,8 +7,8 @@ Original file is located at
     https://colab.research.google.com/drive/1Mzioxfm_hJWRIxf8yysNx-tpZXSJNego
 """
 
-!pip install javalang
-!pip install tree-sitter==0.21.3 tree-sitter-languages==1.10.2
+# Dependencies: javalang, tree-sitter==0.21.3, tree-sitter-languages==1.10.2
+# See requirements.txt / run.sh in this folder.
 
 import ast
 import json

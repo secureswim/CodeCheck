@@ -7,11 +7,13 @@ Original file is located at
     https://colab.research.google.com/drive/1tue1fuTb7j7yWYsCg1sp-rwDZrilZNzX
 """
 
-
-!pip install javalang
-!pip install tree-sitter==0.21.3 tree-sitter-languages==1.10.2
-
-# -*- coding: utf-8 -*-
+# Dependencies: javalang, tree-sitter==0.21.3, tree-sitter-languages==1.10.2
+# See requirements.txt / run.sh in this folder.
+#
+# NOTE: this script imports `svm_unified`, which is expected to be the
+# training module that produced the model artifacts under MODEL_DIR. That
+# training script is not present in this repository - see the top-level
+# README for details.
 
 import os
 import json
