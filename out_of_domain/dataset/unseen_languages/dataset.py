@@ -1,11 +1,14 @@
-!pip install transformers --q
-
-from google.colab import drive
-drive.mount('/content/drive')
+# Dependencies: transformers (see requirements.txt / run.sh in this folder).
 
 import os, json, re, random, glob, time
 import numpy as np
 from collections import defaultdict
+
+try:
+    from google.colab import drive
+    drive.mount('/content/drive')
+except Exception:
+    pass
 
 os.environ["TRANSFORMERS_NO_ADVISORY_WARNINGS"] = "1"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
@@ -22,7 +25,10 @@ _early_patch()
 STAGE = "all"   # "clone" | "csn" | "generate" | "filter" | "all"
 
 OUTPUT_DIR    = "./ood_dataset"
-GDRIVE_OUTPUT_DIR = "/content/drive/MyDrive/ood_dataset"
+# Empty by default so this runs locally without Google Drive. Set the
+# GDRIVE_OUTPUT_DIR environment variable (e.g. to a mounted Drive path)
+# to also mirror outputs there when running in Colab.
+GDRIVE_OUTPUT_DIR = os.environ.get("GDRIVE_OUTPUT_DIR", "")
 
 HUMAN_RAW = f"{OUTPUT_DIR}/human_raw.jsonl"
 CSN_RAW  = f"{OUTPUT_DIR}/csn_raw.jsonl"

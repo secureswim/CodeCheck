@@ -79,4 +79,14 @@ print("New rows to add:", len(new_df))
 final_df = pd.concat([df, new_df], ignore_index=True)
 
 # Optional but recommended
-final
+final_df = final_df.drop_duplicates(subset=['code']).reset_index(drop=True)
+
+print("Final dataset size:", len(final_df))
+
+
+# ================================
+# STEP 7: Save
+# ================================
+final_df.to_csv(OUTPUT_CSV, index=False)
+
+print(f"Saved to {OUTPUT_CSV}")
